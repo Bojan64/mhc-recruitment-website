@@ -330,6 +330,34 @@ textarea.field{resize:vertical}
   html{scroll-behavior:auto}
 }
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ==================== RAZPOLOŽLJIVI KANDIDATI ==================== */
+.kd-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.kd-lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;background:var(--cream)}
+.kd-lang button{border:0;background:transparent;font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;color:var(--muted);cursor:pointer}
+.kd-lang button.on{background:var(--navy);color:#fff}
+.kd-filter{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px}
+.kd-filter button{border:1px solid var(--line2);background:#fff;color:var(--navy);font-weight:800;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.kd-filter button:hover{border-color:var(--gold)}
+.kd-filter button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.kd-grid{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:1000px){.kd-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.kd-grid{grid-template-columns:1fr}}
+.kd-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.kd-card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 22px 44px -26px rgba(22,32,64,.35)}
+.kd-code{font-weight:800;font-size:13px;color:var(--gold-dark);letter-spacing:.06em}
+.kd-card h3{font-size:24px;margin-top:4px}
+.kd-where{margin-top:10px;color:var(--muted);font-size:15px;line-height:1.55}
+.kd-stats{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kd-stat{background:var(--cream);border:1px solid #eee9dc;border-radius:10px;padding:10px 12px}
+.kd-stat span{display:block;font-size:12px;color:#8a8a7a;font-weight:700}
+.kd-stat b{display:block;margin-top:3px;font-size:15px}
+.kd-extra{margin-top:12px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.kd-extra svg{width:16px;height:16px;fill:var(--gold);flex:none;margin-top:2px}
+.kd-card .btn{margin-top:auto;padding:12px 18px;font-size:14px}
+.kd-card .kd-spacer{height:18px}
+.kd-note{margin-top:22px;font-size:13px;color:var(--muted)}
+@media(max-width:560px){.kd-card{padding:20px}.kd-card h3{font-size:21px}}
 </style>
 </head>
 <body>
@@ -344,6 +372,7 @@ textarea.field{resize:vertical}
     <nav class="nav-links">
       <a href="#kako" onclick="showPage('home','#kako');return false;">Kako delujemo</a>
       <a href="#profili" onclick="showPage('home','#profili');return false;">Profili kadrov</a>
+      <a href="#kandidati" onclick="showPage('home','#kandidati');return false;">Kandidati</a>
       <a href="#storitve" onclick="showPage('home','#storitve');return false;">Storitve &amp; garancija</a>
     </nav>
     <a href="#" onclick="showPage('form');return false;" class="btn btn-gold">Oddajte povpraševanje</a>
@@ -517,6 +546,33 @@ textarea.field{resize:vertical}
     </div>
   </section>
 
+  <!-- RAZPOLOŽLJIVI KANDIDATI -->
+  <section id="kandidati" class="section alt">
+    <div class="container">
+      <div class="kd-top reveal">
+        <div class="section-intro">
+          <div class="rule"></div>
+          <h2 data-sl="Razpoložljivi kandidati" data-en="Available candidates">Razpoložljivi kandidati</h2>
+          <p class="lead" data-sl="Kandidati iz Nepala, izbrani prek licencirane partnerske agencije. Celoten življenjepis, dokumente in predstavitveni video pošljemo hotelu na zahtevo." data-en="Candidates from Nepal, selected through a licensed partner agency. Full CV, documents and introduction video are sent to hotels on request.">Kandidati iz Nepala, izbrani prek licencirane partnerske agencije. Celoten življenjepis, dokumente in predstavitveni video pošljemo hotelu na zahtevo.</p>
+        </div>
+        <div class="kd-lang" role="group" aria-label="Jezik / Language">
+          <button type="button" class="on" data-lang="sl" onclick="kdLang('sl')">SL</button>
+          <button type="button" data-lang="en" onclick="kdLang('en')">EN</button>
+        </div>
+      </div>
+
+      <div class="kd-filter reveal" role="tablist">
+        <button type="button" class="on" data-f="all" onclick="kdFilter('all')" data-sl="Vsi" data-en="All">Vsi</button>
+        <button type="button" data-f="kuhinja" onclick="kdFilter('kuhinja')" data-sl="Kuhinja" data-en="Kitchen">Kuhinja</button>
+        <button type="button" data-f="strezba" onclick="kdFilter('strezba')" data-sl="Strežba" data-en="Service">Strežba</button>
+        <button type="button" data-f="hk" onclick="kdFilter('hk')" data-sl="Housekeeping in čiščenje" data-en="Housekeeping &amp; cleaning">Housekeeping in čiščenje</button>
+      </div>
+
+      <div class="kd-grid" id="kdGrid"></div>
+      <p class="kd-note" data-sl="Raven angleščine je samoocena kandidata. Dejansko raven preverite v video predstavitvi." data-en="English level is self-assessed by the candidate. Check the actual level in the introduction video.">Raven angleščine je samoocena kandidata. Dejansko raven preverite v video predstavitvi.</p>
+    </div>
+  </section>
+
   <!-- STORITVE IN GARANCIJA -->
   <section id="storitve" class="section dark">
     <div class="container">
@@ -654,6 +710,7 @@ textarea.field{resize:vertical}
       <ul>
         <li><a href="#kako" onclick="showPage('home','#kako');return false;">Kako delujemo</a></li>
         <li><a href="#profili" onclick="showPage('home','#profili');return false;">Profili kadrov</a></li>
+        <li><a href="#kandidati" onclick="showPage('home','#kandidati');return false;">Kandidati</a></li>
       </ul>
     </div>
     <div>
@@ -720,7 +777,9 @@ async function submitInquiry(){
     kontakt: document.getElementById('f-ime').value.trim(),
     email: document.getElementById('f-email').value.trim(),
     profili: profili,
-    stevilo_delavcev: stevilo.value.trim()
+    stevilo_delavcev: stevilo.value.trim(),
+    zacetek: (document.getElementById('f-zacetek')||{}).value || '',
+    opombe: ((document.getElementById('f-opombe')||{}).value || '').trim()
   };
 
   try {
@@ -778,6 +837,62 @@ function highlightProfile(){
   void card.offsetWidth; /* ponovni zagon animacije */
   card.classList.add('pulse');
 }
+</script>
+<script>
+/* ---------- razpoložljivi kandidati ---------- */
+var KD = [
+ {k:'NP-01',c:'kuhinja',sl:{r:'Slaščičar / kuhar (commis)',w:'Industrijska pekarna in slaščičarna (Kuvajt), catering (Katar), butični hotel in restavracije (Nepal)',x:'približno 7 let',d:'Potrdila 4 delodajalcev, certifikat o higieni živil'},en:{r:'Pastry & Bakery Commis / Cook',w:'Industrial bakery and pastry (Kuwait), catering (Qatar), boutique hotel and restaurants (Nepal)',x:'about 7 years',d:'References from 4 employers, food hygiene certificate'},e:'B1–B2'},
+ {k:'NP-02',c:'kuhinja',sl:{r:'Kuhar suši',w:'Kavarna in slaščičarna (Združeni arabski emirati)',x:'2 leti',d:'Potrdilo delodajalca'},en:{r:'Sushi Chef',w:'Café and pâtisserie (United Arab Emirates)',x:'2 years',d:'Employer reference'},e:'B2'},
+ {k:'NP-03',c:'kuhinja',sl:{r:'Kuhar',w:'Bahrajn, do avgusta 2026',x:'2 leti',d:'Potrdilo delodajalca o zaposlitvi'},en:{r:'Cook',w:'Bahrain, until August 2026',x:'2 years',d:'Employment certificate'},e:'B1'},
+ {k:'NP-04',c:'kuhinja',sl:{r:'Pek',w:'Pekarna (Nepal)',x:'2 leti'},en:{r:'Baker',w:'Bakery (Nepal)',x:'2 years'},e:'B1'},
+ {k:'NP-05',c:'kuhinja',sl:{r:'Pomočnica v kuhinji',w:'Hotel in resort (Nepal)',x:'2,5 leta'},en:{r:'Kitchen Helper',w:'Hotel and resort (Nepal)',x:'2.5 years'},e:'A2'},
+ {k:'NP-06',c:'strezba',sl:{r:'Natakarica',w:'Kavarna (Nepal). Diploma iz poslovnih ved.',x:'4 leta'},en:{r:'Waitress',w:'Café (Nepal). Bachelor\u2019s degree in business studies.',x:'4 years'},e:'B1'},
+ {k:'NP-07',c:'strezba',sl:{r:'Natakar',w:'Mednarodni hotel (Nepal)',x:'3,5 leta'},en:{r:'Waiter',w:'International hotel (Nepal)',x:'3.5 years'},e:'B1'},
+ {k:'NP-08',c:'strezba',sl:{r:'Natakarica',w:'Restavracija (Nepal)',x:'skoraj 4 leta'},en:{r:'Waitress',w:'Restaurant (Nepal)',x:'almost 4 years'},e:'B1'},
+ {k:'NP-09',c:'hk',sl:{r:'Sobarica',w:'Hotel (Nepal), še zaposlena',x:'več kot 3 leta',d:'Potrdilo delodajalca'},en:{r:'Room Attendant',w:'Hotel (Nepal), currently employed',x:'over 3 years',d:'Employer reference'},e:'A2'},
+ {k:'NP-10',c:'hk',sl:{r:'Čistilka',w:'Podjetje za čiščenje (Nepal)',x:'4 leta'},en:{r:'Cleaner',w:'Cleaning company (Nepal)',x:'4 years'},e:'B1'}
+];
+var kdL = 'sl', kdF = 'all';
+var KD_T = {
+ sl:{exp:'Izkušnje',eng:'Angleščina',btn:'Povprašajte za '},
+ en:{exp:'Experience',eng:'English',btn:'Enquire about '}
+};
+function kdEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function kdRender(){
+  var t = KD_T[kdL], h = '';
+  KD.forEach(function(p){
+    if(kdF !== 'all' && p.c !== kdF) return;
+    var d = p[kdL];
+    h += '<article class="kd-card">'
+      + '<p class="kd-code">' + p.k + '</p>'
+      + '<h3>' + kdEsc(d.r) + '</h3>'
+      + '<p class="kd-where">' + kdEsc(d.w) + '</p>'
+      + '<div class="kd-stats"><div class="kd-stat"><span>' + t.exp + '</span><b>' + kdEsc(d.x) + '</b></div>'
+      + '<div class="kd-stat"><span>' + t.eng + '</span><b>' + p.e + '</b></div></div>'
+      + (d.d ? '<p class="kd-extra"><svg viewBox="0 0 20 20"><path d="M9 12l-2-2-1.4 1.4L9 14.8l6.4-6.4L14 7l-5 5z"/></svg>' + kdEsc(d.d) + '</p>' : '')
+      + '<div class="kd-spacer"></div>'
+      + '<a href="#" class="btn btn-navy" onclick="kdAsk(\'' + p.k + '\');return false;">' + t.btn + p.k + '</a>'
+      + '</article>';
+  });
+  document.getElementById('kdGrid').innerHTML = h;
+}
+function kdLang(l){
+  kdL = l;
+  document.querySelectorAll('.kd-lang button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang === l); });
+  document.querySelectorAll('#kandidati [data-' + l + ']').forEach(function(el){ el.innerHTML = el.getAttribute('data-' + l); });
+  kdRender();
+}
+function kdFilter(f){
+  kdF = f;
+  document.querySelectorAll('.kd-filter button').forEach(function(b){ b.classList.toggle('on', b.dataset.f === f); });
+  kdRender();
+}
+function kdAsk(code){
+  showPage('form');
+  var o = document.getElementById('f-opombe');
+  if(o && o.value.indexOf(code) === -1){ o.value = (o.value ? o.value + '\n' : '') + 'Zanima nas kandidat ' + code + '.'; }
+}
+kdRender();
 </script>
 </body>
 </html>
