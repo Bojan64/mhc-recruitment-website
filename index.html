@@ -778,7 +778,8 @@ async function submitInquiry(){
     email: document.getElementById('f-email').value.trim(),
     profili: profili,
     stevilo_delavcev: stevilo.value.trim(),
-    zacetek: (document.getElementById('f-zacetek')||{}).value || '',
+    telefon: ((document.getElementById('f-tel')||{}).value || '').trim(),
+    zacetek_dela: (document.getElementById('f-zacetek')||{}).value || '',
     opombe: ((document.getElementById('f-opombe')||{}).value || '').trim()
   };
 
