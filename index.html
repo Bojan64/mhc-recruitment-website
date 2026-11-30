@@ -178,7 +178,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 
 /* problem & rešitev kartice */
 .cards-3{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-@media(max-width:900px){.cards-3{grid-template-columns:1fr}}
+@media(max-width:900px){.cards-3{grid-template-columns:1fr!important}}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
 .card h3{font-size:24px;margin-top:18px}
 .card p{margin-top:12px;color:var(--muted);line-height:1.65}
@@ -559,6 +559,39 @@ textarea.field{resize:vertical}
 
       <div class="kd-grid" id="kdGrid"></div>
       <p class="kd-note" data-sl="Raven angleščine je samoocena kandidata. Dejansko raven preverite v video predstavitvi." data-en="English level is self-assessed by the candidate. Check the actual level in the introduction video.">Raven angleščine je samoocena kandidata. Dejansko raven preverite v video predstavitvi.</p>
+    </div>
+  </section>
+
+  <!-- PRIMER PREDSTAVITVE -->
+  <section id="primer" class="section">
+    <div class="container">
+      <div class="section-intro reveal">
+        <div class="rule"></div>
+        <h2>Kako je videti <span class="accent">predstavitev kandidata</span></h2>
+        <p class="lead">Za vsakega izbranega kandidata prejmete kratek video, v katerem se predstavi, in kjer je mogoče še posnetek dela. Tako vidite, kako govori in kako dela, še preden opravite pogovor.</p>
+      </div>
+      <div class="cards-3" style="grid-template-columns:repeat(2,1fr)">
+        <div class="reveal">
+          <div class="video-thumb" role="button" tabindex="0" aria-label="Predvajaj video predstavitev" style="padding:22px"
+               onclick="openVideo('/video-predstavitev.mp4','Primer kandidata – video predstavitev')"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVideo('/video-predstavitev.mp4','Primer kandidata – video predstavitev')}">
+            <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=700&q=65" alt="" loading="lazy">
+            <div class="play-dot"><svg viewBox="0 0 20 20"><path d="M6 4l10 6-10 6V4z"/></svg></div>
+            <div><p class="vt-title">Video predstavitev</p><p class="vt-sub">▶ 1 min · klikni za ogled</p></div>
+          </div>
+          <p class="kd-note" style="margin-top:10px">Primer kandidata</p>
+        </div>
+        <div class="reveal">
+          <div class="video-thumb" role="button" tabindex="0" aria-label="Predvajaj posnetek dela" style="padding:22px"
+               onclick="openVideo('/skills-video.mp4','Primer kandidata – posnetek dela')"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVideo('/skills-video.mp4','Primer kandidata – posnetek dela')}">
+            <img src="https://images.unsplash.com/photo-1621341616519-ff40c652d43e?auto=format&fit=crop&w=700&q=65" alt="" loading="lazy">
+            <div class="play-dot"><svg viewBox="0 0 20 20"><path d="M6 4l10 6-10 6V4z"/></svg></div>
+            <div><p class="vt-title">Posnetek dela</p><p class="vt-sub">▶ 1,5 min · klikni za ogled</p></div>
+          </div>
+          <p class="kd-note" style="margin-top:10px">Primer kandidata</p>
+        </div>
+      </div>
     </div>
   </section>
 
