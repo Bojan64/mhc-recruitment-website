@@ -117,9 +117,8 @@ export default async function handler(req, res) {
           <p>Spoštovani ${esc(kontakt)},</p>
           <p>zahvaljujemo se vam za oddano povpraševanje po hotelskih kadrih za
           <strong>${esc(hotel)}</strong>.</p>
-          <p>Vaše potrebe bomo skrbno pregledali in vas v najkrajšem možnem času
-          kontaktirali s prvimi <strong>video-preverjenimi profili kandidatov</strong>,
-          ki ustrezajo vašim kriterijem:</p>
+          <p>Pregledali bomo vaše potrebe in se vam oglasili s profili kandidatov,
+          ki ustrezajo temu, kar iščete:</p>
           <ul style="font-size:14px">
             <li>Iskani profili: ${esc(profiliText)}</li>
             <li>Število delavcev: ${esc(stevilo)}</li>
