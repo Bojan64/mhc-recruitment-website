@@ -125,7 +125,7 @@ export default async function handler(req, res) {
             ${zacetek ? `<li>Želeni začetek dela: ${esc(zacetek)}</li>` : ''}
           </ul>
           <p>Za morebitna vprašanja smo dosegljivi na
-          <a href="mailto:info@mhc-ai.eu" style="color:#b49448">info@mhc-ai.eu</a>.</p>
+          <a href="mailto:info@mhc-ai.eu" style="color:#b49448">info@mhc-ai.eu</a> ali na +386 51 628 001.</p>
           <p>Lep pozdrav,<br><strong>Ekipa MHC Recruitment</strong><br>
           MHC d.o.o. — Mediterranean Hotels Consulting</p>
         </div>
