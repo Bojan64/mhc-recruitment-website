@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kadri.mhc-ai.eu/sitemap.xml
