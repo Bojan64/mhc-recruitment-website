@@ -378,6 +378,14 @@ textarea.field{resize:vertical}
 .kd-card .kd-spacer{height:18px}
 .kd-note{margin-top:22px;font-size:13px;color:var(--muted)}
 @media(max-width:560px){.kd-card{padding:20px}.kd-card h3{font-size:21px}}
+
+/* ==================== JEZIK (SL/EN) ==================== */
+.lang-sw{display:inline-flex;border:1px solid rgba(255,255,255,.28);border-radius:999px;overflow:hidden;flex-shrink:0}
+.lang-sw button{background:transparent;border:0;color:rgba(255,255,255,.75);font:800 12px/1 Nunito,sans-serif;letter-spacing:.06em;padding:8px 11px;cursor:pointer}
+.lang-sw button.on{background:var(--gold);color:var(--navy-deep)}
+.nav-right{display:flex;align-items:center;gap:10px}
+@media(max-width:480px){.nav .btn{white-space:nowrap}.brand-sub{display:none}}
+@media(max-width:400px){.lang-sw button{padding:7px 8px}}
 </style>
 </head>
 <body>
@@ -395,7 +403,13 @@ textarea.field{resize:vertical}
       <a href="#kandidati" onclick="showPage('home','#kandidati');return false;">Kandidati</a>
       <a href="#storitve" onclick="showPage('home','#storitve');return false;">Storitve</a>
     </nav>
-    <a href="#" onclick="showPage('form');return false;" class="btn btn-gold">Oddajte povpraševanje</a>
+    <div class="nav-right">
+      <div class="lang-sw" role="group" aria-label="Jezik / Language">
+        <button type="button" class="on" data-lang="sl" onclick="setLang('sl')">SL</button>
+        <button type="button" data-lang="en" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="#" onclick="showPage('form');return false;" class="btn btn-gold">Oddajte povpraševanje</a>
+    </div>
   </div>
 </header>
 
@@ -565,8 +579,8 @@ textarea.field{resize:vertical}
           <p class="lead" data-sl="Usposobljeni delavci iz držav zunaj EU. Življenjepis, potrdila delodajalcev in video predstavitev pošljemo hotelu na zahtevo, izbranega delavca pa vam na delovnem mestu tudi uvedemo." data-en="Trained workers from outside the EU. CV, employer references and introduction video are sent to hotels on request, and we also onboard the selected worker on the job.">Usposobljeni delavci iz držav zunaj EU. Življenjepis, potrdila delodajalcev in video predstavitev pošljemo hotelu na zahtevo, izbranega delavca pa vam na delovnem mestu tudi uvedemo.</p>
         </div>
         <div class="kd-lang" role="group" aria-label="Jezik / Language">
-          <button type="button" class="on" data-lang="sl" onclick="kdLang('sl')">SL</button>
-          <button type="button" data-lang="en" onclick="kdLang('en')">EN</button>
+          <button type="button" class="on" data-lang="sl" onclick="setLang('sl')">SL</button>
+          <button type="button" data-lang="en" onclick="setLang('en')">EN</button>
         </div>
       </div>
 
@@ -837,7 +851,7 @@ async function submitInquiry(){
     setStep('success');
   } catch(e){
     document.getElementById('formError').classList.remove('hidden');
-    document.getElementById('formError').textContent = "Napaka pri pošiljanju.";
+    document.getElementById('formError').textContent = T("Napaka pri pošiljanju.");
   }
 }
 </script>
@@ -855,7 +869,7 @@ async function submitInquiry(){
 function openVideo(src, title){
   var lb = document.getElementById('videoLightbox');
   var v  = document.getElementById('lightboxVideo');
-  document.getElementById('lightboxTitle').textContent = title;
+  document.getElementById('lightboxTitle').textContent = T(title);
   v.src = src;
   lb.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -923,7 +937,7 @@ function kdRender(){
 }
 function kdLang(l){
   kdL = l;
-  document.querySelectorAll('.kd-lang button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang === l); });
+  document.querySelectorAll('.kd-lang button, .lang-sw button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang === l); });
   document.querySelectorAll('#kandidati [data-' + l + ']').forEach(function(el){ el.innerHTML = el.getAttribute('data-' + l); });
   kdRender();
 }
@@ -935,9 +949,55 @@ function kdFilter(f){
 function kdAsk(code){
   showPage('form');
   var o = document.getElementById('f-opombe');
-  if(o && o.value.indexOf(code) === -1){ o.value = (o.value ? o.value + '\n' : '') + 'Zanima nas kandidat ' + code + '.'; }
+  if(o && o.value.indexOf(code) === -1){ o.value = (o.value ? o.value + '\n' : '') + T('Zanima nas kandidat ') + code + '.'; }
 }
 kdRender();
+</script>
+<script>
+/* ---------- jezik celotne strani (SL/EN) ---------- */
+var I18N_EN = {"Kako delujemo": "How we work", "Profili kadrov": "Roles", "Kandidati": "Candidates", "Storitve": "Services", "Oddajte povpraševanje": "Send an enquiry", "Kadri za hotele · Slovenija": "Hotel staffing · Slovenia", "Kuhinja, strežba, sobe.": "Kitchen, service, rooms.", "Ljudje, ki jih postavimo na noge.": "People we help find their feet.", "Delavci iz držav zunaj EU z izkušnjami v kuhinji, strežbi ali čiščenju. Pred odločitvijo vidite njegove izkušnje in video predstavitev. Ko pride k vam, ga prve tedne na delovnem mestu uvaja izkušen mentor iz hotelirstva.": "Workers from outside the EU with experience in kitchens, restaurant service or cleaning. Before you decide, you see their experience and an introduction video. Once they join you, an experienced hospitality mentor onboards them on the job for the first weeks.", "Oddajte povpraševanje po kadrih": "Send a staffing enquiry", "Poglejte razpoložljive kandidate": "See available candidates", "Uvajanje na delovnem mestu": "On-the-job onboarding", "Jasna pričakovanja pred izbiro": "Clear expectations before you choose", "Profil iz ponudbe": "Profile from our pool", "K-01 · Kuhar / slaščičar": "K-01 · Cook / pastry chef", "Na voljo": "Available", "Izkušnje": "Experience", "približno 7 let": "about 7 years", "Angleščina": "English", "B1–B2 · samoocena": "B1–B2 · self-assessed", "Industrijska pekarna in slaščičarna (Kuvajt), catering (Katar), butični hotel in restavracije (Nepal)": "Industrial bakery and pastry (Kuwait), catering (Qatar), boutique hotel and restaurants (Nepal)", "Potrdila 4 delodajalcev, certifikat o higieni živil": "References from 4 employers, food hygiene certificate", "Zahtevajte CV in video": "Request CV and video", "Resničen kandidat. Ime in celoten življenjepis prejmete ob povpraševanju.": "A real candidate. You receive the name and full CV with your enquiry.", "Znanje ni težava.": "Skills aren't the problem.", "Težava so prvi tedni.": "The first weeks are.", "Kuhar zna kuhati. Zatakne se drugje: kuhinja, kjer nihče ne govori angleško, drugačen ritem dela in nihče, ki bi imel čas, da mu pokaže, kako se dela pri vas. Zato tu ne končamo pri podpisu pogodbe.": "A cook knows how to cook. Things go wrong elsewhere: a kitchen where nobody speaks English, a different pace of work, and nobody with the time to show them how things are done in your hotel. That's why we don't stop at the signed contract.", "Vidite, koga dobite": "See who you're getting", "Poleg življenjepisa vam pošljemo video predstavitev kandidata. Slišite, kako govori, preden se odločite.": "Along with the CV, we send you the candidate's introduction video. You hear how they speak before you decide.", "Brez olepševanja": "No embellishment", "Na profilu piše, kje je kandidat delal in koliko časa. Raven angleščine je označena kot samoocena, ker to tudi je.": "The profile states where the candidate worked and for how long. English level is marked as self-assessed, because that's what it is.", "Prve tedne ob novem delavcu stoji izkušen mentor iz hotelirstva. Pokaže mu delo po vaših standardih in vam pove, kje je in kaj še potrebuje.": "For the first weeks, an experienced hospitality mentor works alongside the new employee, teaches the job to your standards and tells you where they stand and what they still need.", "Od profila do delavca, ki dela sam": "From profile to a worker who works on their own", "Urejanje dovoljenj traja več mesecev. Kdor želi ljudi za sezono 2027, mora začeti zdaj.": "Work permits take several months. If you want staff for the 2027 season, you need to start now.", "Začnite s povpraševanjem": "Start with an enquiry", "Izbor": "Selection", "Pregledate profile": "You review profiles", "Partnerji v državah zunaj EU zberejo življenjepise, potrdila delodajalcev in video predstavitve. Vsak profil pregledamo sami, preden ga pokažemo vam.": "Partners in non-EU countries collect CVs, employer references and introduction videos. We review every profile ourselves before showing it to you.", "Pogovor": "Interview", "Spoznate kandidata": "You meet the candidate", "Izberete kandidata in z njim opravite pogovor prek video klica. Lahko ga prosite tudi, da vam pokaže, kako dela.": "You choose a candidate and interview them by video call. You can also ask them to show you how they work.", "Papirji in prihod": "Paperwork and arrival", "Uredimo postopek": "We handle the process", "S partnerji uskladimo dokumente in postopek za dovoljenje. Delodajalec ste vi, mi pa vodimo stvari do prihoda delavca.": "We coordinate the documents and the permit process with our partners. You are the employer; we manage everything until the worker arrives.", "Uvajanje": "Onboarding", "Postavimo ga na noge": "We get them on their feet", "Prve tedne ga na delovnem mestu uvaja mentor iz hotelirstva. Na koncu uvajanja dobite oceno, kje je delavec in kaj še potrebuje.": "For the first weeks, a hospitality mentor onboards them on the job. At the end you receive an assessment of where the worker stands and what they still need.", "Kje vam lahko pomagamo": "Where we can help", "Pokrivamo delovna mesta, ki jih v slovenskih hotelih najtežje zapolnite. Recepcije in vodstvenih mest ne ponujamo.": "We cover the positions Slovenian hotels find hardest to fill. We do not offer reception or management staff.", "Kuhinja": "Kitchen", "Kuhar": "Cook", "Pomočnik v kuhinji": "Kitchen helper", "Pek, slaščičar": "Baker, pastry cook", "Strežba": "Service", "Natakar, natakarica": "Waiter, waitress", "Sobe in čiščenje": "Rooms and cleaning", "Sobarica": "Room attendant", "Čistilka, čistilec": "Cleaner", "Kako je videti": "See a", "predstavitev kandidata": "candidate introduction", "Za vsakega izbranega kandidata prejmete kratek video, v katerem se predstavi, in kjer je mogoče še posnetek dela. Tako vidite, kako govori in kako dela, še preden opravite pogovor.": "For each shortlisted candidate you get a short video in which they introduce themselves and, where possible, a clip of them at work. You see how they speak and how they work before the interview.", "Video predstavitev": "Introduction video", "▶ 1 min · klikni za ogled": "▶ 1 min · click to watch", "Primer kandidata": "Sample candidate", "Posnetek dela": "Work clip", "▶ 1,5 min · klikni za ogled": "▶ 1.5 min · click to watch", "Kaj dobite": "What you get", "Izbor kandidatov": "Candidate selection", "Profili z dejanskimi izkušnjami, potrdili delodajalcev in video predstavitvijo. Pogovor s kandidatom opravite sami.": "Profiles with real experience, employer references and an introduction video. You interview the candidate yourself.", "Dokumenti in postopek": "Documents and process", "Uskladimo dokumentacijo s partnerji in vas vodimo skozi postopek do prihoda delavca.": "We coordinate the paperwork with our partners and guide you through the process until the worker arrives.", "Mentor iz hotelirstva prve tedne dela z novim delavcem v vaši kuhinji, strežbi ali na sobah. Na koncu dobite oceno, kje je in kaj še potrebuje.": "For the first weeks, a hospitality mentor works with the new employee in your kitchen, restaurant or housekeeping. At the end you get an assessment of where they stand and what they still need.", "Preden začnemo, skupaj zapišemo, kaj mora delavec znati, kakšno delo ga čaka in kakšno plačilo ponujate. Kandidate izberemo za to delovno mesto in to plačilo – ne za obljube, ki jih nihče ne more izpolniti.": "Before we start, we write down together what the worker must be able to do, what the job involves and what pay you offer. We select candidates for that position and that pay – not for promises nobody can keep.", "Sezona 2027 se začne": "The 2027 season starts", "zdaj": "now", "Napišite, koga potrebujete in od kdaj. Pošljemo vam profile, ki ustrezajo, in povemo, koliko časa bo trajal postopek.": "Tell us who you need and from when. We'll send you matching profiles and tell you how long the process will take.", "Stopite v stik z nami": "Get in touch", "Ali pokličite:": "Or call:", "Za hotele": "For hotels", "Oddajte povpraševanje po hotelskih kadrih": "Send a hotel staffing enquiry", "Izpolnite kratek obrazec. Pošljemo vam profile kandidatov, ki ustrezajo vašim potrebam.": "Fill in a short form. We'll send you candidate profiles that match your needs.", "Podjetje": "Company", "Kadri": "Staff", "Zahteve": "Requirements", "Podatki o podjetju": "Company details", "Ime hotela / podjetja *": "Hotel / company name *", "Lokacija (kraj) *": "Location (town) *", "Ime in priimek kontaktne osebe *": "Contact person's full name *", "E-naslov *": "Email *", "Telefonska številka": "Phone number", "Naprej →": "Next →", "Kakšne kadre iščete?": "What staff are you looking for?", "Pek / slaščičar": "Baker / pastry cook", "Natakar / natakarica": "Waiter / waitress", "Čistilec / čistilka": "Cleaner", "Drugo": "Other", "← Nazaj": "← Back", "Specifične zahteve": "Specific requirements", "Število potrebnih delavcev *": "Number of workers needed *", "Želeni začetek dela": "Preferred start date", "Ključni pogoji ali posebne opombe": "Key conditions or notes", "Pošlji povpraševanje": "Send enquiry", "Povpraševanje prejeto": "Enquiry received", "Hvala za zaupanje. Kontaktirali vas bomo v najkrajšem možnem času.": "Thank you for your trust. We will contact you as soon as possible.", "Nazaj na prvo stran": "Back to home page", "Kadri za hotelsko kuhinjo, strežbo in sobe – z uvajanjem na delovnem mestu.": "Staff for hotel kitchens, service and housekeeping – with on-the-job onboarding.", "Povezave": "Links", "Kontakt": "Contact", "MHC d.o.o. Vse pravice pridržane.": "MHC d.o.o. All rights reserved.", "Vrhunska hotelska strežba": "Professional hotel service", "Predvajaj posnetek dela": "Play work clip", "Predvajaj video predstavitev": "Play introduction video", "Zapri video": "Close video", "ime@hotel.si": "name@hotel.com", "npr. 3": "e.g. 3", "npr. Bled": "e.g. Bled", "npr. Hotel Primer, d.o.o.": "e.g. Hotel Example Ltd", "npr. pomivalec posode, vzdrževalec ...": "e.g. dishwasher, maintenance ...", "Primer kandidata – video predstavitev": "Sample candidate – introduction video", "Primer kandidata – posnetek dela": "Sample candidate – work clip", "Napaka pri pošiljanju.": "Sending failed. Please try again or write to info@mhc-ai.eu.", "Zanima nas kandidat ": "We are interested in candidate "};
+var I18N_TITLE = {sl: document.title, en: 'Hotel staff: kitchen, service, rooms | MHC'};
+var curLang = 'sl', i18nNodes = null, i18nAttrs = null;
+function T(t){ return (curLang === 'en' && I18N_EN[t]) ? I18N_EN[t] : t; }
+function i18nCollect(){
+  i18nNodes = []; i18nAttrs = [];
+  var skip = function(el){ return !el || el.closest('script,style,[data-en],#kdGrid'); };
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  var n;
+  while((n = w.nextNode())){
+    if(skip(n.parentElement)) continue;
+    var key = n.nodeValue.replace(/\s+/g,' ').trim();
+    if(key && I18N_EN[key]) i18nNodes.push({n:n, sl:n.nodeValue, key:key});
+  }
+  document.querySelectorAll('[placeholder],[alt],[aria-label]').forEach(function(el){
+    ['placeholder','alt','aria-label'].forEach(function(a){
+      var v = el.getAttribute(a);
+      if(v && I18N_EN[v]) i18nAttrs.push({el:el, a:a, sl:v});
+    });
+  });
+}
+function setLang(l){
+  if(l !== 'sl' && l !== 'en') l = 'sl';
+  if(!i18nNodes) i18nCollect();
+  curLang = l;
+  i18nNodes.forEach(function(o){
+    if(l === 'en'){
+      var lead = o.sl.match(/^\s*/)[0], trail = o.sl.match(/\s*$/)[0];
+      o.n.nodeValue = lead + I18N_EN[o.key] + trail;
+    } else { o.n.nodeValue = o.sl; }
+  });
+  i18nAttrs.forEach(function(o){ o.el.setAttribute(o.a, l === 'en' ? I18N_EN[o.sl] : o.sl); });
+  document.documentElement.lang = l;
+  document.title = I18N_TITLE[l];
+  if(typeof kdLang === 'function') kdLang(l);
+  try{ localStorage.setItem('mhc_lang', l); }catch(e){}
+}
+(function(){
+  var l = null;
+  try{ var m = location.search.match(/[?&]lang=(sl|en)/); if(m) l = m[1]; }catch(e){}
+  if(!l){ try{ l = localStorage.getItem('mhc_lang'); }catch(e){} }
+  if(l === 'en') setLang('en');
+})();
 </script>
 </body>
 </html>
