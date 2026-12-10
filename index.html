@@ -1015,8 +1015,14 @@ function i18nCollect(){
     });
   });
 }
-function setLang(l){
+/* Ob kliku najprej takoj osvežimo gumb, prevod strani pa izvedemo po izrisu (boljši INP). */
+function setLang(l, now){
   if(l !== 'sl' && l !== 'en') l = 'sl';
+  document.querySelectorAll('.kd-lang button, .lang-sw button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === l); });
+  if(now){ applyLang(l); return; }
+  requestAnimationFrame(function(){ setTimeout(function(){ applyLang(l); }, 0); });
+}
+function applyLang(l){
   if(!i18nNodes) i18nCollect();
   curLang = l;
   i18nNodes.forEach(function(o){
@@ -1043,7 +1049,7 @@ function setLang(l){
   var l = null;
   try{ var m = location.search.match(/[?&]lang=(sl|en)/); if(m) l = m[1]; }catch(e){}
   if(!l){ try{ l = localStorage.getItem('mhc_lang'); }catch(e){} }
-  if(l === 'en') setLang('en');
+  if(l === 'en') setLang('en', true);
 })();
 </script>
 </body>
