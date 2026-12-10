@@ -64,7 +64,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .btn-text:hover{color:var(--navy)}
 
 /* ==================== NAVIGACIJA ==================== */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(22,32,64,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(22,32,64,.98);border-bottom:1px solid rgba(255,255,255,.1)}
 .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:baseline;gap:8px;flex:none}
 .brand-main{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#fff;letter-spacing:.04em}
@@ -513,7 +513,7 @@ textarea.field{resize:vertical}
         <p class="lead">Urejanje dovoljenj traja več mesecev. Kdor želi ljudi za sezono 2027, mora začeti zdaj.</p>
         <a href="#" onclick="showPage('form');return false;" class="btn btn-navy">Začnite s povpraševanjem</a>
         <div class="team-photo">
-          <img src="https://images.unsplash.com/photo-1516788875874-c5912cae7b43?auto=format&fit=crop&w=900&q=65" alt="Vrhunska hotelska strežba">
+          <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1516788875874-c5912cae7b43?auto=format&fit=crop&w=900&q=65" alt="Vrhunska hotelska strežba">
         </div>
       </div>
       <div class="steps">
@@ -563,19 +563,19 @@ textarea.field{resize:vertical}
       </div>
       <div class="cards-3">
         <div class="role-card reveal">
-          <div class="role-photo"><img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=65" alt="Kuhinja"></div>
+          <div class="role-photo"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=65" alt="Kuhinja"></div>
           <h3 style="margin-top:18px">Kuhinja</h3>
           <ul><li>Kuhar</li><li>Pomočnik v kuhinji</li><li>Pek, slaščičar</li></ul>
           <a class="role-more" href="/kuharji.html">Več o kuharjih →</a>
         </div>
         <div class="role-card reveal">
-          <div class="role-photo"><img src="https://images.unsplash.com/photo-1621341616519-ff40c652d43e?auto=format&fit=crop&w=700&q=65" alt="Strežba"></div>
+          <div class="role-photo"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1621341616519-ff40c652d43e?auto=format&fit=crop&w=700&q=65" alt="Strežba"></div>
           <h3 style="margin-top:18px">Strežba</h3>
           <ul><li>Natakar, natakarica</li></ul>
           <a class="role-more" href="/natakarji.html">Več o natakarjih →</a>
         </div>
         <div class="role-card reveal">
-          <div class="role-photo"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=700&q=65" alt="Sobe in čiščenje"></div>
+          <div class="role-photo"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=700&q=65" alt="Sobe in čiščenje"></div>
           <h3 style="margin-top:18px">Sobe in čiščenje</h3>
           <ul><li>Sobarica</li><li>Čistilka, čistilec</li></ul>
           <a class="role-more" href="/sobarice.html">Več o sobaricah →</a>
@@ -624,7 +624,7 @@ textarea.field{resize:vertical}
           <div class="video-thumb" role="button" tabindex="0" aria-label="Predvajaj video predstavitev" style="padding:22px"
                onclick="openVideo('/video-predstavitev.mp4','Primer kandidata – video predstavitev')"
                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVideo('/video-predstavitev.mp4','Primer kandidata – video predstavitev')}">
-            <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=700&q=65" alt="" loading="lazy">
+            <img decoding="async" src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=700&q=65" alt="" loading="lazy">
             <div class="play-dot"><svg viewBox="0 0 20 20"><path d="M6 4l10 6-10 6V4z"/></svg></div>
             <div><p class="vt-title">Video predstavitev</p><p class="vt-sub">▶ 1 min · klikni za ogled</p></div>
           </div>
@@ -634,7 +634,7 @@ textarea.field{resize:vertical}
           <div class="video-thumb" role="button" tabindex="0" aria-label="Predvajaj posnetek dela" style="padding:22px"
                onclick="openVideo('/skills-video.mp4','Primer kandidata – posnetek dela')"
                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVideo('/skills-video.mp4','Primer kandidata – posnetek dela')}">
-            <img src="https://images.unsplash.com/photo-1621341616519-ff40c652d43e?auto=format&fit=crop&w=700&q=65" alt="" loading="lazy">
+            <img decoding="async" src="https://images.unsplash.com/photo-1621341616519-ff40c652d43e?auto=format&fit=crop&w=700&q=65" alt="" loading="lazy">
             <div class="play-dot"><svg viewBox="0 0 20 20"><path d="M6 4l10 6-10 6V4z"/></svg></div>
             <div><p class="vt-title">Posnetek dela</p><p class="vt-sub">▶ 1,5 min · klikni za ogled</p></div>
           </div>
@@ -695,7 +695,7 @@ textarea.field{resize:vertical}
   <!-- ZAKLJUČNI POZIV -->
   <section class="section cta-band">
     <div class="cta-bg" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=65" alt="">
+      <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=65" alt="">
     </div>
     <div class="container final-cta reveal">
       <h2>Sezona 2027 se začne <span class="accent">zdaj</span></h2>
