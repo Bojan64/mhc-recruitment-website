@@ -28,15 +28,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
+/* Popravek strešic č/š/ž (napaka v pisavi Cormorant Garamond) */
+@font-face{font-family:'MHC Caron';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cg-caron-400.woff2) format('woff2');unicode-range:U+010C-010D,U+0160-0161,U+017D-017E}
+@font-face{font-family:'MHC Caron';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cg-caron-500.woff2) format('woff2');unicode-range:U+010C-010D,U+0160-0161,U+017D-017E}
+@font-face{font-family:'MHC Caron';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cg-caron-600.woff2) format('woff2');unicode-range:U+010C-010D,U+0160-0161,U+017D-017E}
+@font-face{font-family:'MHC Caron';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/cg-caron-700.woff2) format('woff2');unicode-range:U+010C-010D,U+0160-0161,U+017D-017E}
+@font-face{font-family:'MHC Caron';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/cg-caron-500i.woff2) format('woff2');unicode-range:U+010C-010D,U+0160-0161,U+017D-017E}
+
 :root{--navy:#162040;--navy2:#1e2b52;--gold:#b49448;--gold-dark:#a3853d;--brass:#cbb27a;--line:#e8e5da;--muted:#5d6780}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Nunito',sans-serif;color:#111;background:#fff;line-height:1.6;-webkit-text-size-adjust:100%}
 a{color:inherit}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15;color:var(--navy)}
+h1,h2,h3{font-family:'MHC Caron','Cormorant Garamond',serif;font-weight:600;line-height:1.15;color:var(--navy)}
 .container{max-width:960px;margin:0 auto;padding:0 20px}
 header{background:var(--navy);color:#fff}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:960px;margin:0 auto;gap:12px}
-.brand{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;text-decoration:none;color:#fff}
+.brand{font-family:'MHC Caron','Cormorant Garamond',serif;font-size:26px;font-weight:700;text-decoration:none;color:#fff}
 .brand span{color:var(--brass);font-size:15px;font-family:'Nunito',sans-serif;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-left:6px}
 .btn{display:inline-block;border-radius:10px;font-weight:800;font-size:15px;padding:13px 24px;text-decoration:none;text-align:center}
 .btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{background:var(--gold-dark)}

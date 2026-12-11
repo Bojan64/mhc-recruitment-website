@@ -32,6 +32,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* Popravek strešic č/š/ž (napaka v pisavi Cormorant Garamond) */
+@font-face{font-family:'MHC Caron';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cg-caron-400.woff2) format('woff2');unicode-range:U+010C-010D,U+0160-0161,U+017D-017E}
+@font-face{font-family:'MHC Caron';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cg-caron-500.woff2) format('woff2');unicode-range:U+010C-010D,U+0160-0161,U+017D-017E}
+@font-face{font-family:'MHC Caron';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cg-caron-600.woff2) format('woff2');unicode-range:U+010C-010D,U+0160-0161,U+017D-017E}
+@font-face{font-family:'MHC Caron';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/cg-caron-700.woff2) format('woff2');unicode-range:U+010C-010D,U+0160-0161,U+017D-017E}
+@font-face{font-family:'MHC Caron';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/cg-caron-500i.woff2) format('woff2');unicode-range:U+010C-010D,U+0160-0161,U+017D-017E}
+
 /* ==================== OSNOVA ==================== */
 :root{
   --navy:#162040; --navy2:#1e2b52; --navy-deep:#0f1730;
@@ -45,7 +52,7 @@ body{font-family:'Nunito',sans-serif;color:var(--navy);background:var(--cream);l
 img{max-width:100%}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
-.font-display, h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.12}
+.font-display, h1,h2,h3{font-family:'MHC Caron','Cormorant Garamond',serif;font-weight:600;line-height:1.12}
 .container{max-width:1120px;margin:0 auto;padding:0 20px}
 .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:var(--brass);font-weight:800}
 .rule{width:56px;height:2px;background:var(--gold);margin-bottom:20px}
@@ -67,7 +74,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(22,32,64,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.1)}
 .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:baseline;gap:8px;flex:none}
-.brand-main{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#fff;letter-spacing:.04em}
+.brand-main{font-family:'MHC Caron','Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#fff;letter-spacing:.04em}
 .brand-sub{font-size:10px;text-transform:uppercase;letter-spacing:.28em;color:var(--brass);font-weight:800}
 .nav-links{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:700}
 .nav-links a{color:rgba(255,255,255,.8);transition:.2s}
@@ -128,7 +135,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .lightbox-inner{width:100%;max-width:900px;position:relative}
 .lightbox-inner video{width:100%;max-height:78vh;display:block;border-radius:12px;background:#000;
   box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
-.lightbox-title{color:#fff;font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:12px;
+.lightbox-title{color:#fff;font-family:'MHC Caron','Cormorant Garamond',serif;font-size:22px;margin-bottom:12px;
   display:flex;align-items:center;gap:10px}
 .lightbox-title::before{content:'';width:28px;height:2px;background:var(--gold)}
 .lightbox-close{position:absolute;top:-14px;right:-6px;width:40px;height:40px;border-radius:50%;
@@ -219,7 +226,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .step{display:flex;gap:24px;position:relative}
 .step-num-wrap{position:relative}
 .step-num{width:48px;height:48px;border-radius:50%;flex:none;background:var(--navy);color:var(--brass);
-  display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;
+  display:flex;align-items:center;justify-content:center;font-family:'MHC Caron','Cormorant Garamond',serif;
   font-size:22px;font-weight:600;border:1.5px solid rgba(203,178,122,.5)}
 .step-line{position:absolute;left:23px;top:52px;bottom:-44px;width:2px;
   background:linear-gradient(var(--gold),rgba(180,148,72,.15))}
@@ -315,7 +322,7 @@ textarea.field{resize:vertical}
 @media(max-width:760px){.footer-grid{grid-template-columns:1fr}}
 .footer-grid h4{color:#fff;font-family:'Nunito',sans-serif;font-weight:800;text-transform:uppercase;
   letter-spacing:.1em;font-size:12px;margin-bottom:12px}
-.footer-brand{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:#fff}
+.footer-brand{font-family:'MHC Caron','Cormorant Garamond',serif;font-size:24px;font-weight:600;color:#fff}
 .footer-brand span{font-family:'Nunito',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.25em;color:var(--brass);font-weight:800}
 .footer-grid p{margin-top:12px;line-height:1.65}
 .footer-grid ul{list-style:none;display:flex;flex-direction:column;gap:8px}
