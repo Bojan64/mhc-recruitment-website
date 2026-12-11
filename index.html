@@ -379,6 +379,11 @@ textarea.field{resize:vertical}
 .kd-extra svg{width:16px;height:16px;fill:var(--gold);flex:none;margin-top:2px}
 .kd-card .btn{margin-top:auto;padding:12px 18px;font-size:14px}
 .kd-card .kd-spacer{height:18px}
+.kd-vid{margin-top:auto;margin-bottom:10px;padding:11px 18px;font-size:14px;border:1.5px solid var(--gold);color:var(--gold-dark);background:#fff;border-radius:10px;font-weight:800;cursor:pointer;transition:.2s}
+.kd-vid:hover{background:var(--gold);color:#fff}
+.kd-vid+.btn{margin-top:0}
+.lightbox-inner iframe{display:none;width:100%;max-width:min(440px,calc(78vh*9/16));aspect-ratio:9/16;margin:0 auto;border:0;border-radius:12px;background:#000;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.lightbox.yt iframe{display:block}.lightbox.yt video{display:none}
 .kd-note{margin-top:22px;font-size:13px;color:var(--muted)}
 @media(max-width:560px){.kd-card{padding:20px}.kd-card h3{font-size:21px}}
 
@@ -900,6 +905,7 @@ async function submitInquiry(){
     <button class="lightbox-close" onclick="closeVideo()" aria-label="Zapri video">✕</button>
     <p class="lightbox-title" id="lightboxTitle"></p>
     <video id="lightboxVideo" controls playsinline preload="none"></video>
+    <iframe id="lightboxYT" referrerpolicy="strict-origin-when-cross-origin" title="Video predstavitev kandidata" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
   </div>
 </div>
 
@@ -914,8 +920,18 @@ function openVideo(src, title){
   document.body.style.overflow = 'hidden';
   v.play().catch(function(){ /* uporabnik lahko sproži ročno */ });
 }
+function openYT(id, title){
+  var lb = document.getElementById('videoLightbox');
+  document.getElementById('lightboxTitle').textContent = title;
+  document.getElementById('lightboxYT').src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+  lb.classList.add('open','yt');
+  document.body.style.overflow = 'hidden';
+}
 function closeVideo(){
   var lb = document.getElementById('videoLightbox');
+  var yt = document.getElementById('lightboxYT');
+  yt.removeAttribute('src');
+  lb.classList.remove('yt');
   var v  = document.getElementById('lightboxVideo');
   v.pause();
   v.removeAttribute('src');
@@ -945,14 +961,14 @@ var KD = [
  {k:'K-05',c:'kuhinja',sl:{r:'Pomočnica v kuhinji',w:'Hotel in resort (Nepal)',x:'2,5 leta'},en:{r:'Kitchen Helper',w:'Hotel and resort (Nepal)',x:'2.5 years'},e:'A2'},
  {k:'K-06',c:'strezba',sl:{r:'Natakarica',w:'Kavarna (Nepal). Diploma iz poslovnih ved.',x:'4 leta'},en:{r:'Waitress',w:'Café (Nepal). Bachelor\u2019s degree in business studies.',x:'4 years'},e:'B1'},
  {k:'K-07',c:'strezba',sl:{r:'Natakar',w:'Mednarodni hotel (Nepal)',x:'3,5 leta'},en:{r:'Waiter',w:'International hotel (Nepal)',x:'3.5 years'},e:'B1'},
- {k:'K-08',c:'strezba',sl:{r:'Natakarica',w:'Restavracija (Nepal)',x:'skoraj 4 leta'},en:{r:'Waitress',w:'Restaurant (Nepal)',x:'almost 4 years'},e:'B1'},
+ {k:'K-08',c:'strezba',sl:{r:'Natakarica',w:'Restavracija (Nepal)',x:'skoraj 4 leta'},en:{r:'Waitress',w:'Restaurant (Nepal)',x:'almost 4 years'},e:'B1',yt:'ypQWk3MOGL0'},
  {k:'K-09',c:'hk',sl:{r:'Sobarica',w:'Hotel (Nepal), še zaposlena',x:'več kot 3 leta',d:'Potrdilo delodajalca'},en:{r:'Room Attendant',w:'Hotel (Nepal), currently employed',x:'over 3 years',d:'Employer reference'},e:'A2'},
  {k:'K-10',c:'hk',sl:{r:'Čistilka',w:'Podjetje za čiščenje (Nepal)',x:'4 leta'},en:{r:'Cleaner',w:'Cleaning company (Nepal)',x:'4 years'},e:'B1'}
 ];
 var kdL = 'sl', kdF = 'all';
 var KD_T = {
- sl:{exp:'Izkušnje',eng:'Angleščina',btn:'Povprašajte za '},
- en:{exp:'Experience',eng:'English',btn:'Enquire about '}
+ sl:{exp:'Izkušnje',eng:'Angleščina',btn:'Povprašajte za ',vid:'▶ Poglejte video',vt:'video predstavitev'},
+ en:{exp:'Experience',eng:'English',btn:'Enquire about ',vid:'▶ Watch video',vt:'introduction video'}
 };
 function kdEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function kdRender(){
@@ -968,6 +984,7 @@ function kdRender(){
       + '<div class="kd-stat"><span>' + t.eng + '</span><b>' + p.e + '</b></div></div>'
       + (d.d ? '<p class="kd-extra"><svg viewBox="0 0 20 20"><path d="M9 12l-2-2-1.4 1.4L9 14.8l6.4-6.4L14 7l-5 5z"/></svg>' + kdEsc(d.d) + '</p>' : '')
       + '<div class="kd-spacer"></div>'
+      + (p.yt ? '<button type="button" class="kd-vid" onclick="openYT(\'' + p.yt + '\',\'' + p.k + ' – ' + t.vt + '\')">' + t.vid + '</button>' : '')
       + '<a href="#" class="btn btn-navy" onclick="kdAsk(\'' + p.k + '\');return false;">' + t.btn + p.k + '</a>'
       + '</article>';
   });
